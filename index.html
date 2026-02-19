@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>我的相册</title>
+    <link rel="stylesheet" href="style.css">
+    
+    <!-- PWA 支持 -->
+    <link rel="manifest" href="manifest.json">
+    <link rel="apple-touch-icon" href="images/icon.png">
+    <meta name="theme-color" content="#667eea">
+    
+    <!-- SEO 优化 -->
+    <meta name="description" content="我的个人照片分享网站，展示生活中的美好瞬间">
+    <meta name="keywords" content="照片, 图片, 分享, gallery, photos">
+    <link rel="canonical" href="">
+    
+    <!-- 内容安全策略 -->
+    <meta http-equiv="Content-Security-Policy" 
+          content="default-src 'self'; img-src 'self' data: https:; style-src 'self' 'unsafe-inline';">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>📸 我的相册</h1>
+            <p>Cloudflare Pages + GitHub 自动部署</p>
+        </header>
+
+        <main>
+            <div class="controls">
+                <button id="refreshBtn" class="btn btn-primary">🔄 刷新相册</button>
+                <input type="file" id="uploadInput" accept="image/*" multiple style="display: none;">
+                <button id="uploadBtn" class="btn btn-upload">📤 上传图片</button>
+                <button id="shareBtn" class="btn btn-share">📱 分享</button>
+            </div>
+
+            <div class="gallery" id="gallery">
+                <div class="loading">Loading gallery...</div>
+            </div>
+        </main>
+
+        <footer>
+            <p>Powered by Cloudflare Pages & GitHub</p>
+            <p>最后更新: <span id="lastUpdate"></span></p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
